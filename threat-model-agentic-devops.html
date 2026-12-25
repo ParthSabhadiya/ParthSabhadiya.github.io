@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Threat Model for Agentic DevOps Assistants | Parth Hareshbhai Sabhadiya</title>
+<meta name="description" content="A threat model for AI agents with access to production cloud systems: twelve threats, five categories and layered least-privilege guardrails. IEEE TPS 2026.">
+<meta name="author" content="Parth Hareshbhai Sabhadiya">
+<link rel="canonical" href="https://parthsabhadiya.github.io/threat-model-agentic-devops.html">
+<meta property="og:title" content="A Threat Model for Agentic DevOps Assistants | Parth Hareshbhai Sabhadiya">
+<meta property="og:description" content="A threat model for AI agents with access to production cloud systems: twelve threats, five categories and layered least-privilege guardrails. IEEE TPS 2026.">
+<meta property="og:url" content="https://parthsabhadiya.github.io/threat-model-agentic-devops.html">
+<meta property="og:image" content="https://parthsabhadiya.github.io/social-preview.jpg">
+<meta name="citation_title" content="A Threat Model for Agentic DevOps Assistants: Attack Surface, Trust Boundaries, and Least-Privilege Guardrails for LLM Agents in Cloud-Native Operations">
+<meta name="citation_author" content="Parth Hareshbhai Sabhadiya">
+<meta name="citation_author" content="Fenil Kanubhai Godhani">
+<meta name="citation_author" content="Vaikunth Desai">
+<meta name="citation_publication_date" content="2026/11">
+<meta name="citation_conference_title" content="IEEE International Conference on Trust, Privacy and Security in Intelligent Systems and Applications (TPS 2026), Industry Track">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213A'/%3E%3Ccircle cx='46' cy='18' r='7' fill='%23F2C230'/%3E%3Ctext x='12' y='46' font-family='Arial' font-weight='700' font-size='28' fill='%23F4F6FA'%3EPS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://parthsabhadiya.github.io/threat-model-agentic-devops.html#article",
+   "headline": "A Threat Model for Agentic DevOps Assistants: Attack Surface, Trust Boundaries, and Least-Privilege Guardrails for LLM Agents in Cloud-Native Operations",
+   "name": "A Threat Model for Agentic DevOps Assistants: Attack Surface, Trust Boundaries, and Least-Privilege Guardrails for LLM Agents in Cloud-Native Operations",
+   "url": "https://parthsabhadiya.github.io/threat-model-agentic-devops.html",
+   "abstract": "Large language model (LLM) agents are being connected to production cloud infrastructure to answer operational questions, correlate telemetry, and propose remediations. This connection is what makes them useful and also what makes them dangerous: an agent that can read logs, query metrics, and describe cluster state holds authenticated access to the same systems an attacker wants. Existing work on agentic security treats prompt injection and tool abuse largely in the abstract, while work on LLM-based AIOps focuses on diagnostic accuracy and rarely models the adversary. This paper addresses that gap. We present a threat model for agentic DevOps assistants, developed against a concrete reference architecture of four scoped agents coordinated by an orchestrator over Model Context Protocol (MCP) tools and a retrieval-augmented corpus of operational artifacts. We make three contributions. First, we identify the trust boundaries of the architecture and show that operational telemetry constitutes an untrusted, attacker-writable input channel, a property that distinguishes this setting from chat and coding assistants. Second, we enumerate an attack surface of twelve threats across five categories (injection through operational data, retrieval corpus poisoning, tool and privilege abuse, cross-tenant and cross-team escalation, and oversight degradation), and map each to its entry point, affected component, and impact. Third, we specify a layered guardrail architecture with a mandatory, risk-tiered human authorization gate for all state-changing actions, and evaluate it analytically against the enumerated threats: none is fully mitigated, nine are reduced, and three remain open. We find that the human gate bounds worst-case impact but does not address confidentiality-only attacks, and that oversight degradation is the least tractable residual risk. We conclude with implications for deploying agentic assistants in production operations.",
+   "keywords": "agentic AI, prompt injection, LLM security, AIOps, least privilege, Model Context Protocol, threat modeling, human oversight",
+   "creativeWorkStatus": "Accepted",
+   "isPartOf": {
+    "@type": "Periodical",
+    "name": "IEEE International Conference on Trust, Privacy and Security in Intelligent Systems and Applications (TPS 2026), Industry Track"
+   },
+   "author": [
+    {
+     "@id": "https://parthsabhadiya.github.io/#person"
+    },
+    {
+     "@type": "Person",
+     "name": "Fenil Kanubhai Godhani"
+    },
+    {
+     "@type": "Person",
+     "name": "Vaikunth Desai"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://parthsabhadiya.github.io/#person",
+   "name": "Parth Hareshbhai Sabhadiya",
+   "alternateName": [
+    "Parth Sabhadiya",
+    "P. H. Sabhadiya"
+   ],
+   "givenName": "Parth",
+   "additionalName": "Hareshbhai",
+   "familyName": "Sabhadiya",
+   "url": "https://parthsabhadiya.github.io/",
+   "image": "https://parthsabhadiya.github.io/parth-hareshbhai-sabhadiya.jpg",
+   "description": "Parth Hareshbhai Sabhadiya is a Senior DevOps Engineer in Boston who researches safe AI agents for cloud operations. Papers, book, open source, talks.",
+   "jobTitle": "Senior DevOps Engineer",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Imprivata",
+    "url": "https://www.imprivata.com/"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Boston",
+    "addressRegion": "MA",
+    "addressCountry": "US"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "The University of Texas at Dallas"
+   },
+   "memberOf": {
+    "@type": "Organization",
+    "name": "IEEE"
+   },
+   "hasCredential": [
+    {
+     "@type": "EducationalOccupationalCredential",
+     "name": "Certified Kubernetes Application Developer (CKAD)"
+    },
+    {
+     "@type": "EducationalOccupationalCredential",
+     "name": "AWS Certified Cloud Practitioner"
+    }
+   ],
+   "knowsAbout": [
+    "DevOps",
+    "Kubernetes",
+    "Progressive delivery",
+    "Canary releases",
+    "Argo Rollouts",
+    "LLM agents",
+    "AIOps",
+    "Cloud security"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/in/parthsabhadiya/",
+    "https://github.com/ParthSabhadiya",
+    "https://scholar.google.com/citations?user=LiH-XgYAAAAJ",
+    "https://medium.com/@sabhadiyaparth85"
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="./"><span class="dot" aria-hidden="true"></span>Parth Sabhadiya</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="./#research">Research</a>
+      <a href="./#book">Book</a>
+      <a href="./#opensource">Open source</a>
+      <a href="./#judging">Judging and talks</a>
+      <a href="./#writing">Writing</a>
+      <a href="./#work">Work</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="article">
+<a class="back" href="./">Parth Hareshbhai Sabhadiya, home</a>
+<article>
+<h1>A Threat Model for Agentic DevOps Assistants: Attack Surface, Trust Boundaries, and Least-Privilege Guardrails for LLM Agents in Cloud-Native Operations</h1>
+<p class="by">Parth Hareshbhai Sabhadiya, Fenil Kanubhai Godhani, Vaikunth Desai</p>
+<p class="by">IEEE International Conference on Trust, Privacy and Security in Intelligent Systems and Applications (TPS 2026), Industry Track. Accepted, to appear.</p>
+<h2>In plain words</h2>
+<p>An AI assistant that can read production logs also reads whatever an attacker manages to write into them. That makes ordinary telemetry an untrusted input, which chat and coding assistants do not face in the same way.</p>
+<p>The paper lists twelve threats in five categories and pairs them with layered guardrails, including human approval for every change to a system. None of the threats is fully removed: nine are reduced and three stay open. The hardest one to solve is human oversight wearing down over time.</p>
+<h2>Abstract</h2>
+<p>Large language model (LLM) agents are being connected to production cloud infrastructure to answer operational questions, correlate telemetry, and propose remediations. This connection is what makes them useful and also what makes them dangerous: an agent that can read logs, query metrics, and describe cluster state holds authenticated access to the same systems an attacker wants. Existing work on agentic security treats prompt injection and tool abuse largely in the abstract, while work on LLM-based AIOps focuses on diagnostic accuracy and rarely models the adversary. This paper addresses that gap. We present a threat model for agentic DevOps assistants, developed against a concrete reference architecture of four scoped agents coordinated by an orchestrator over Model Context Protocol (MCP) tools and a retrieval-augmented corpus of operational artifacts. We make three contributions. First, we identify the trust boundaries of the architecture and show that operational telemetry constitutes an untrusted, attacker-writable input channel, a property that distinguishes this setting from chat and coding assistants. Second, we enumerate an attack surface of twelve threats across five categories (injection through operational data, retrieval corpus poisoning, tool and privilege abuse, cross-tenant and cross-team escalation, and oversight degradation), and map each to its entry point, affected component, and impact. Third, we specify a layered guardrail architecture with a mandatory, risk-tiered human authorization gate for all state-changing actions, and evaluate it analytically against the enumerated threats: none is fully mitigated, nine are reduced, and three remain open. We find that the human gate bounds worst-case impact but does not address confidentiality-only attacks, and that oversight degradation is the least tractable residual risk. We conclude with implications for deploying agentic assistants in production operations.</p>
+<h2>Keywords</h2>
+<p>agentic AI, prompt injection, LLM security, AIOps, least privilege, Model Context Protocol, threat modeling, human oversight</p>
+<h2>Cite this paper</h2>
+<pre>@inproceedings{sabhadiya2026threat,
+  title     = {A Threat Model for Agentic DevOps Assistants: Attack Surface, Trust Boundaries, and Least-Privilege Guardrails for LLM Agents in Cloud-Native Operations},
+  author    = {Parth Hareshbhai Sabhadiya and Fenil Kanubhai Godhani and Vaikunth Desai},
+  booktitle = {IEEE International Conference on Trust, Privacy and Security in Intelligent Systems and Applications (TPS 2026), Industry Track},
+  year      = {2026},
+  note      = {Accepted, to appear}
+}</pre>
+<h2>Related articles</h2>
+<ul>
+<li><a href="https://medium.com/@sabhadiyaparth85/indirect-prompt-injection-through-your-ci-cd-pipeline-01acc2e1784d" target="_blank" rel="noopener">Indirect Prompt Injection Through Your CI/CD Pipeline</a></li>
+<li><a href="https://medium.com/@sabhadiyaparth85/prompt-injection-is-the-sql-injection-of-cloud-operations-e94688a83d60" target="_blank" rel="noopener">Prompt Injection Is the SQL Injection of Cloud Operations</a></li>
+<li><a href="https://medium.com/@sabhadiyaparth85/kubernetes-rbac-for-bots-give-automation-only-what-it-needs-c65632f37c4b" target="_blank" rel="noopener">Kubernetes RBAC for Bots: Give Automation Only What It Needs</a></li>
+</ul>
+</article>
+</main>
+<footer><div class="wrap" style="padding-top:32px">© 2026 Parth Hareshbhai Sabhadiya. Boston, Massachusetts.</div></footer>
+</body>
+</html>
